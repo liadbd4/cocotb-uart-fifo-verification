@@ -17,14 +17,14 @@ automated regression in CI.
 | Block | RTL | Directed tests | Constrained-random | Functional coverage |
 |-------|-----|----------------|--------------------|---------------------|
 | Synchronous FIFO (8-bit × 16) | ✅ | ✅ fill/drain, overflow, underflow, simultaneous R/W | ✅ 2,000 cycles, 2,008 scoreboard checks | ✅ 11/11 bins (100%) |
-| UART TX/RX | 🔜 in progress | | | |
+| UART TX/RX (8N1) | ✅ | ✅ TX frame decode, back-to-back, RX framing error + recovery, ±3% baud offset | ✅ 50-byte TX→RX loopback, scoreboard-checked | ✅ 11/11 bins (100%) |
 
 ## Repository layout
 
 ```
 rtl/            Verilog RTL (sync_fifo.v, uart_tx.v, uart_rx.v)
 tb/fifo/        cocotb environment + tests for the FIFO
-tb/uart/        cocotb environment + tests for the UART (in progress)
+tb/uart/        cocotb environment + tests for the UART
 docs/           test plan and design notes
 .github/        CI: full regression on every push
 ```
@@ -36,11 +36,9 @@ Requirements: Python 3.10+, [Icarus Verilog](https://github.com/steveicarus/iver
 
 ```bash
 pip install cocotb
-cd tb/fifo
-make            # runs the full FIFO regression
+cd tb/fifo && make    # FIFO regression:  TESTS=3 PASS=3, coverage 11/11
+cd ../uart && make    # UART regression:  TESTS=5 PASS=5, coverage 11/11
 ```
-
-Expected result: `TESTS=3 PASS=3 FAIL=0`, functional coverage 11/11 bins.
 
 ## Verification approach
 
