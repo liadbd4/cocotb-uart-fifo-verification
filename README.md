@@ -25,7 +25,8 @@ automated regression in CI.
 rtl/            Verilog RTL (sync_fifo.v, uart_tx.v, uart_rx.v)
 tb/fifo/        cocotb environment + tests for the FIFO
 tb/uart/        cocotb environment + tests for the UART
-docs/           test plan and design notes
+docs/           test plan, mutation results
+scripts/        mutation-testing runner
 .github/        CI: full regression on every push
 ```
 
@@ -51,8 +52,12 @@ cd ../uart && make    # UART regression:  TESTS=5 PASS=5, coverage 11/11
   combinations (including illegal operations: write-when-full,
   read-when-empty). Coverage accumulates across the regression and the
   random test asserts 100% closure.
-- **Bug injection (planned):** mutated RTL variants with known bugs, proving
-  the testbench actually catches them.
+- **Mutation testing:** 8 single-bug RTL mutants (off-by-one full flag,
+  missing overflow/underflow protection, MSB-first UART, no framing check,
+  wrong baud rate, ...) are injected one at a time; the regression must kill
+  every one. Current score: **8/8 (100%)** — see
+  [docs/mutation_results.md](docs/mutation_results.md), reproduce with
+  `python3 scripts/run_mutation.py`.
 
 ## About
 
