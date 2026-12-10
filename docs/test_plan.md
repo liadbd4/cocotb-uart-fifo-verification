@@ -10,8 +10,12 @@
 | 4 | Random traffic vs reference model, all flags/count/data checked per cycle | test_constrained_random | constrained-random |
 | 5 | Functional coverage closure (11 bins) | asserted in test_constrained_random | coverage |
 
-## uart_tx / uart_rx (planned)
+## uart (8N1, CLKS_PER_BIT=16 in simulation)
 
-- Baud-rate generation, start/stop bits, LSB-first data order
-- Back-to-back frames, framing-error detection, RX sampling offset tolerance
-- Loopback TX→RX with random payloads and scoreboard checking
+| # | Feature | Test | Type |
+|---|---------|------|------|
+| 1 | TX frame format: start bit, 8 data bits LSB-first, stop bit (monitor decodes waveform) | test_tx_frames | directed |
+| 2 | Back-to-back TX frames queued while busy | test_tx_back_to_back | directed |
+| 3 | RX reception of bit-banged frames, incl. sender ±3% baud offset | test_rx_frames | directed |
+| 4 | Framing error (stop bit low): byte rejected, error pulsed, receiver recovers | test_rx_framing_error | directed |
+| 5 | TX→RX loopback, 50 random bytes, scoreboard-checked; coverage closure (11 bins) | test_loopback_random | constrained-random |
